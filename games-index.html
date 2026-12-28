@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小朋友游戏乐园</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;background:#eef7ff;color:#24324a}main{max-width:760px;margin:auto;padding:24px 16px}h1{text-align:center;font-size:36px;margin:10px 0 6px}h2{font-size:28px;margin:28px 0 14px}.sub{text-align:center;font-size:18px;color:#60708a}.cards{display:grid;gap:14px}.card{background:white;border-radius:22px;padding:18px;box-shadow:0 5px 16px #41617b22;display:flex;align-items:center;justify-content:space-between;gap:12px}.card h3{margin:0 0 6px;font-size:23px}.card p{margin:0;color:#66758d;font-size:16px}.play{border:0;border-radius:15px;background:#4d7cff;color:white;font-size:18px;font-weight:bold;padding:13px 17px;white-space:nowrap}.game{display:none;background:white;border-radius:22px;padding:20px;margin-top:18px;text-align:center;box-shadow:0 5px 16px #41617b22}.game.show{display:block}.game h3{font-size:26px;margin:0 0 8px}.hint{font-size:17px}.inputs{display:flex;justify-content:center;gap:12px;margin:18px}.inputs input{width:62px;height:68px;border:3px solid #c9d5ea;border-radius:15px;text-align:center;font-size:38px}.check,.new{border:0;border-radius:14px;color:#fff;font-size:18px;font-weight:bold;padding:12px 18px;background:#4d7cff}.new{background:#8796b3;margin-top:12px}.message{min-height:28px;margin:14px;font-size:19px;font-weight:bold}.row{display:flex;justify-content:center;gap:8px;margin:8px}.tile{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:25px;font-weight:bold;background:#dfe6f2;color:#8490a5}.green{background:#35b86b;color:white}.yellow{background:#efbb35;color:white}.back{margin-top:20px;border:0;background:none;color:#4d68ad;font-size:16px}
+</style></head><body><main>
+<h1>🌈 小朋友游戏乐园</h1><p class="sub">选择一个游戏，一起来动脑！</p>
+<h2>👶 4岁小朋友</h2><div class="cards">
+<div class="card"><div><h3>两位数猜猜看</h3><p>猜出 2 个数字，学习观察位置。</p></div><button class="play" onclick="openGame(2)">开始</button></div>
+<div class="card"><div><h3>三位数猜猜看</h3><p>猜出 3 个数字，挑战一下记忆力。</p></div><button class="play" onclick="openGame(3)">开始</button></div>
+<div class="card"><div><h3>四位数猜猜看</h3><p>猜出 4 个数字，成为小小推理家！</p></div><button class="play" onclick="openGame(4)">开始</button></div></div>
+<section id="game" class="game"><h3 id="title"></h3><p class="hint">绿色：数字和位置都对　黄色：数字对但位置错</p><div id="inputs" class="inputs"></div><button class="check" onclick="check()">猜一猜！</button><div id="message" class="message">请输入数字</div><div id="history"></div><button class="new" onclick="newGame()">换一个数字</button><br><button class="back" onclick="closeGame()">返回游戏选择</button></section>
+</main><script>
+let length=2,answer='',tries=0;const game=document.querySelector('#game');
+function makeAnswer(){let a='';while(a.length<length)a+=Math.floor(Math.random()*10);return a}
+function openGame(n){length=n;newGame();game.classList.add('show');game.scrollIntoView({behavior:'smooth'});}
+function newGame(){answer=makeAnswer();tries=0;document.querySelector('#title').textContent=length+'位数猜猜看';document.querySelector('#inputs').innerHTML=Array.from({length},(_,i)=>`<input inputmode="numeric" maxlength="1" id="d${i}">`).join('');document.querySelector('#history').innerHTML='';document.querySelector('#message').textContent='请输入数字';const xs=[...document.querySelectorAll('.inputs input')];xs.forEach((x,i)=>x.addEventListener('input',()=>{x.value=x.value.replace(/[^0-9]/g,'');if(x.value&&xs[i+1])xs[i+1].focus()}));xs[0].focus()}
+function check(){const g=[...document.querySelectorAll('.inputs input')].map(x=>x.value).join('');if(g.length<length){document.querySelector('#message').textContent='请把数字填完整哦！';return}tries++;let html='';for(let i=0;i<length;i++)html+=`<span class="tile ${g[i]===answer[i]?'green':answer.includes(g[i])?'yellow':''}">${g[i]}</span>`;document.querySelector('#history').insertAdjacentHTML('afterbegin',`<div class="row">${html}</div>`);if(g===answer)document.querySelector('#message').textContent=`🎉 猜对啦！用了 ${tries} 次！`;else{document.querySelector('#message').textContent='再试一次，加油！';document.querySelectorAll('.inputs input').forEach(x=>x.value='');document.querySelector('#d0').focus()}}
+function closeGame(){game.classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
